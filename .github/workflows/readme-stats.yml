@@ -7,12 +7,17 @@ on:
     paths:
       - ".github/workflows/readme-stats.yml"
       - ".github/scripts/patch-readme-stats.py"
+      - ".github/scripts/promote-stats-cards.py"
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: readme-stats
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -23,22 +28,49 @@ jobs:
 
       # PROFILE_STATS_PAT includes private repositories; GITHUB_TOKEN is a public-only fallback.
       - name: Generate light stats
+        continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
           options: "username=lawrence-cj&show_icons=true&include_all_commits=true&show=reviews%2Cdiscussions_answered&rank_icon=percentile"
-          path: profile/stats-light.svg
+          path: .generated/stats-light.svg
           token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
       - name: Generate dark stats
+        continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
           options: "username=lawrence-cj&theme=onedark&show_icons=true&include_all_commits=true&show=reviews%2Cdiscussions_answered&rank_icon=percentile"
-          path: profile/stats-dark.svg
+          path: .generated/stats-dark.svg
           token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
           fail_on_error: true
+
+      - name: Generate light languages
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: "username=lawrence-cj&layout=compact&exclude_repo=Hardware-Course&hide=Jupyter%20Notebook%2CMATLAB&langs_count=12"
+          path: .generated/languages-light.svg
+          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate dark languages
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: "username=lawrence-cj&theme=onedark&layout=compact&exclude_repo=Hardware-Course&hide=Jupyter%20Notebook%2CMATLAB&langs_count=12"
+          path: .generated/languages-dark.svg
+          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      # A renderer API failure must never overwrite a good card or block REST star totals.
+      - name: Keep successful renders
+        run: |
+          python3 .github/scripts/promote-stats-cards.py
 
       - name: Include core project stars
         env:
@@ -53,24 +85,6 @@ jobs:
             --svg profile/stats-light.svg \
             --svg profile/stats-dark.svg \
             --readme README.md
-
-      - name: Generate light languages
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: "username=lawrence-cj&layout=compact&exclude_repo=Hardware-Course&hide=Jupyter%20Notebook%2CMATLAB&langs_count=12"
-          path: profile/languages-light.svg
-          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
-          fail_on_error: true
-
-      - name: Generate dark languages
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: "username=lawrence-cj&theme=onedark&layout=compact&exclude_repo=Hardware-Course&hide=Jupyter%20Notebook%2CMATLAB&langs_count=12"
-          path: profile/languages-dark.svg
-          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
-          fail_on_error: true
 
       - name: Validate cards
         run: |
@@ -88,5 +102,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md profile/*.svg
-          git commit -m "Update README stats" || exit 0
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Update README stats"
           git push
