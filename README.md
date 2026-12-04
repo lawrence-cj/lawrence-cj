@@ -1,10 +1,10 @@
-<p align="center">
+<!-- <p align="center">
   <img src="./profile/cover.png" width="100%" alt="Junsong Chen — Generative Models, Efficient Inference, and AI Agents. NVIDIA Research Intern and PhD student at HKU. A monochrome research desk overlooking Victoria Harbour.">
-</p>
+</p> -->
 
 <p align="center">
-  <a href="https://junsongc.top/">Home</a> &nbsp; / &nbsp;
-  <a href="https://scholar.google.com/citations?user=p4zxPP8AAAAJ">Papers</a>
+  <a href="https://junsongc.top/">🖥 Home</a> &nbsp; / &nbsp;
+  <a href="https://scholar.google.com/citations?user=p4zxPP8AAAAJ">📚 Papers</a>
 </p>
 
 <p align="center">
