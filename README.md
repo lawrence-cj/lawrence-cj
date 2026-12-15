@@ -13,8 +13,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=50479">
-  <img src="./profile/stats-light.svg?v=50479" alt="Junsong Chen's GitHub Stats">
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=50486">
+  <img src="./profile/stats-light.svg?v=50486" alt="Junsong Chen's GitHub Stats">
 </picture>
 
 <picture>
