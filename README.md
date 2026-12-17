@@ -4,7 +4,8 @@
 
 <p align="center">
   <a href="https://junsongc.top/">🖥 Home</a> &nbsp; / &nbsp;
-  <a href="https://scholar.google.com/citations?user=p4zxPP8AAAAJ">📚 Papers</a>
+  <a href="https://scholar.google.com/citations?user=p4zxPP8AAAAJ">📚 Papers</a> &nbsp; / &nbsp;
+  <a href="https://junsongc.top/data/Resume_JunsongCHEN.pdf">CV</a>
 </p>
 
 <p align="center">
@@ -23,6 +24,8 @@
 </picture>
 
 ### My contributing projects
+
+[SANA-Video 2.0](https://nvlabs.github.io/Sana/Video2/) was accepted to **ICLR 2027**. [OpenReview](https://openreview.net/forum?id=c4eh9PW3da) · [arXiv](https://arxiv.org/abs/2607.21553)
 
 | Projects | Description | status |
 | :---- | :--- | :--- |
