@@ -25,7 +25,7 @@
 
 ### My contributing projects
 
-[SANA-Video 2.0](https://nvlabs.github.io/Sana/Video2/) was accepted to **ICLR 2027**. [OpenReview](https://openreview.net/forum?id=c4eh9PW3da) · [arXiv](https://arxiv.org/abs/2607.21553)
+[SANA-Video 2.0](https://nvlabs.github.io/Sana/Video2/) was accepted to **ICLR 2027**. [arXiv](https://arxiv.org/abs/2607.21553)
 
 | Projects | Description | status |
 | :---- | :--- | :--- |
