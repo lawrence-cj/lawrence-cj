@@ -25,8 +25,6 @@
 
 ### My contributing projects
 
-[SANA-Video 2.0](https://nvlabs.github.io/Sana/Video2/) was accepted to **ICLR 2027**. [arXiv](https://arxiv.org/abs/2607.21553)
-
 | Projects | Description | status |
 | :---- | :--- | :--- |
 | PixArt🖌️ | First Text-to-Image Diffusion Transformer Model | [![GitHub stars](https://img.shields.io/github/stars/PixArt-alpha/PixArt-alpha?style=flat-square)](https://github.com/PixArt-alpha/PixArt-alpha) [![GitHub stars](https://img.shields.io/github/stars/PixArt-alpha/PixArt-Sigma?style=flat-square)](https://github.com/PixArt-alpha/PixArt-Sigma)|
