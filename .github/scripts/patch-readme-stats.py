@@ -169,6 +169,32 @@ def main():
     if args.readme:
         readme_path = Path(args.readme)
         readme = readme_path.read_text(encoding="utf-8")
+        # Keep the contributor badge in sync with GitHub's contribution ordering.
+        contributor_rank = None
+        offset = 0
+        while contributor_rank is None:
+            contributors = github_json(
+                f"/repos/huggingface/diffusers/contributors?per_page=100&page={offset // 100 + 1}"
+            )
+            contributor_rank = next(
+                (offset + index + 1 for index, person in enumerate(contributors)
+                 if person.get("login", "").lower() == args.username.lower()),
+                None,
+            )
+            if contributor_rank is not None or len(contributors) < 100:
+                break
+            offset += len(contributors)
+        if contributor_rank is None:
+            raise RuntimeError("Could not verify the diffusers contributor position")
+        readme, rank_count = re.subn(
+            r"\[#\d+ Contributor\](?=\(https://github\.com/huggingface/diffusers/graphs/contributors\))",
+            f"[#{contributor_rank} Contributor]",
+            readme,
+        )
+        if rank_count != 1:
+            raise RuntimeError("Could not update the diffusers contributor badge")
+        print(f"diffusers contributor position: {contributor_rank}")
+
         def version_card(match):
             image_path = match.group(1)
             digest = hashlib.sha256(Path(image_path).read_bytes()).hexdigest()[:12]
