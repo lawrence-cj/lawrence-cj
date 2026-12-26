@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -168,13 +169,18 @@ def main():
     if args.readme:
         readme_path = Path(args.readme)
         readme = readme_path.read_text(encoding="utf-8")
+        def version_card(match):
+            image_path = match.group(1)
+            digest = hashlib.sha256(Path(image_path).read_bytes()).hexdigest()[:12]
+            return f"{image_path}?v={digest}"
+
         readme, count = re.subn(
-            r"(profile/stats-(?:light|dark)\.svg)(?:\?v=\d+)?",
-            lambda match: f"{match.group(1)}?v={total_stars}",
+            r"(profile/(?:stats|languages)-(?:light|dark)\.svg)(?:\?v=[a-zA-Z0-9]+)?",
+            version_card,
             readme,
         )
-        if count != 2:
-            raise RuntimeError("Could not version both stats image references in README")
+        if count != 4:
+            raise RuntimeError("Could not version all four card references in README")
         readme_path.write_text(readme, encoding="utf-8")
 
     print(
