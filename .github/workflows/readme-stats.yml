@@ -26,45 +26,75 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      # PROFILE_STATS_PAT includes private repositories; GITHUB_TOKEN is a public-only fallback.
+      # Test the optional PAT before selecting it: a nonempty expired secret must not
+      # override the working workflow token and silently freeze all four cards.
+      - name: Select a usable stats token
+        id: stats-token
+        env:
+          PROFILE_STATS_PAT: ${{ secrets.PROFILE_STATS_PAT }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, urllib.error, urllib.request
+          token = os.environ.get("PROFILE_STATS_PAT", "")
+          usable = False
+          if token:
+              request = urllib.request.Request(
+                  "https://api.github.com/user",
+                  headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      usable = json.load(response).get("login", "").lower() == "lawrence-cj"
+              except (urllib.error.URLError, ValueError):
+                  pass
+          if not usable:
+              print("::warning::Profile PAT unavailable or invalid; generating public statistics with the workflow token.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"use_profile_pat={str(usable).lower()}\n")
+          PYTHON
+
       - name: Generate light stats
+        id: stats-light
         continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
           options: "username=lawrence-cj&show_icons=true&include_all_commits=true&show=reviews%2Cdiscussions_answered&rank_icon=percentile"
           path: .generated/stats-light.svg
-          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
+          token: ${{ steps.stats-token.outputs.use_profile_pat == 'true' && secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
       - name: Generate dark stats
+        id: stats-dark
         continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
           options: "username=lawrence-cj&theme=onedark&show_icons=true&include_all_commits=true&show=reviews%2Cdiscussions_answered&rank_icon=percentile"
           path: .generated/stats-dark.svg
-          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
+          token: ${{ steps.stats-token.outputs.use_profile_pat == 'true' && secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
       - name: Generate light languages
+        id: languages-light
         continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
           options: "username=lawrence-cj&layout=compact&exclude_repo=Hardware-Course&hide=Jupyter%20Notebook%2CMATLAB&langs_count=12"
           path: .generated/languages-light.svg
-          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
+          token: ${{ steps.stats-token.outputs.use_profile_pat == 'true' && secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
       - name: Generate dark languages
+        id: languages-dark
         continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
           options: "username=lawrence-cj&theme=onedark&layout=compact&exclude_repo=Hardware-Course&hide=Jupyter%20Notebook%2CMATLAB&langs_count=12"
           path: .generated/languages-dark.svg
-          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
+          token: ${{ steps.stats-token.outputs.use_profile_pat == 'true' && secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
       # A renderer API failure must never overwrite a good card or block REST star totals.
@@ -107,3 +137,13 @@ jobs:
           fi
           git commit -m "Update README stats"
           git push
+
+      - name: Require fresh cards
+        if: >-
+          steps.stats-light.outcome != 'success' ||
+          steps.stats-dark.outcome != 'success' ||
+          steps.languages-light.outcome != 'success' ||
+          steps.languages-dark.outcome != 'success'
+        run: |
+          echo "::error::One or more cards could not refresh. Valid previous cards were retained; see the failed rendering step."
+          exit 1
