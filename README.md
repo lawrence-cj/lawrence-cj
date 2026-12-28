@@ -14,8 +14,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=e557369942a9">
-  <img src="./profile/stats-light.svg?v=c4b026e12909" alt="Junsong Chen's GitHub Stats">
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=ae07258af186">
+  <img src="./profile/stats-light.svg?v=8fb981bb32e1" alt="Junsong Chen's GitHub Stats">
 </picture>
 
 <picture>
