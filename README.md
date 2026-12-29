@@ -14,13 +14,13 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=ae07258af186">
-  <img src="./profile/stats-light.svg?v=8fb981bb32e1" alt="Junsong Chen's GitHub Stats">
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=e0dc628818ef">
+  <img src="./profile/stats-light.svg?v=08ea9fc0afbf" alt="Junsong Chen's GitHub Stats">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/languages-dark.svg?v=914a48cf136e">
-  <img src="./profile/languages-light.svg?v=592af3f3dd9c" alt="Junsong Chen's Most Used Languages">
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/languages-dark.svg?v=b8dc8a2c1292">
+  <img src="./profile/languages-light.svg?v=5c7485149836" alt="Junsong Chen's Most Used Languages">
 </picture>
 
 ### My contributing projects
