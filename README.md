@@ -3,8 +3,8 @@
 </p> -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=38bbb05b14d0">
-  <img src="./profile/stats-light.svg?v=07d6abc216f6" alt="Junsong Chen's GitHub Stats">
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg?v=0f40efaa1344">
+  <img src="./profile/stats-light.svg?v=4e8c10a55f8f" alt="Junsong Chen's GitHub Stats">
 </picture>
 
 <picture>
